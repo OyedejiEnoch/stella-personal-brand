@@ -110,6 +110,15 @@ export default function Navbar() {
                 >
                   Join Mentorship
                 </Link>
+                <a
+                  href="https://estellelearning.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 block w-full text-center rounded-sm border border-brand-primary px-6 py-3 text-base font-medium text-brand-primary transition-colors hover:bg-brand-primary/5"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  View Estelle
+                </a>
               </div>
             </div>
           </motion.div>
