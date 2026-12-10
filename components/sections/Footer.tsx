@@ -4,7 +4,7 @@ import { Target, Linkedin, Twitter, Instagram } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-dark space-y-12">
+    <footer className="bg-black space-y-12">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           
@@ -16,13 +16,13 @@ export default function Footer() {
               Positioning your Personal Brand & Business for Global Opportunities, Attract High Paying Clients & Global Visibility.
             </p>
             <div className="flex items-center gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-brand-accent hover:text-brand-primary transition-colors">
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-white hover:text-brand-primary transition-colors">
                 <Linkedin size={20} />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-brand-accent hover:text-brand-primary transition-colors">
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-white hover:text-brand-primary transition-colors">
                 <Twitter size={20} />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-brand-accent hover:text-brand-primary transition-colors">
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-white hover:text-brand-primary transition-colors">
                 <Instagram size={20} />
               </a>
             </div>
@@ -31,10 +31,9 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-bold text-white mb-6">Quick Links</h4>
             <ul className="space-y-4">
-              <li><Link href="#hero" className="text-white/60 hover:text-brand-accent transition-colors">Home</Link></li>
-              <li><Link href="#curriculum" className="text-white/60 hover:text-brand-accent transition-colors">Curriculum</Link></li>
-              <li><Link href="#speakers" className="text-white/60 hover:text-brand-accent transition-colors">Speakers</Link></li>
-              <li><Link href="#pricing" className="text-white/60 hover:text-brand-accent transition-colors">Pricing</Link></li>
+              <li><Link href="#hero" className="text-white/60 hover:text-white transition-colors">Home</Link></li>
+              <li><Link href="#curriculum" className="text-white/60 hover:text-white transition-colors">Curriculum</Link></li>
+              <li><Link href="#pricing" className="text-white/60 hover:text-white transition-colors">Pricing</Link></li>
             </ul>
           </div>
 

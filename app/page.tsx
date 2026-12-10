@@ -1,11 +1,11 @@
 import Navbar from '@/components/sections/Navbar';
 import Hero from '@/components/sections/Hero';
 import TransformationRoom from '@/components/sections/TransformationRoom';
+import WhyJoin from '@/components/sections/WhyJoin';
 import Curriculum from '@/components/sections/Curriculum';
-import Speakers from '@/components/sections/Speakers';
 import Outcomes from '@/components/sections/Outcomes';
+import StellaStory from '@/components/sections/StellaStory';
 import Testimonials from '@/components/sections/Testimonials';
-import Sponsors from '@/components/sections/Sponsors';
 import Pricing from '@/components/sections/Pricing';
 import Host from '@/components/sections/Host';
 import StellaProof from '@/components/sections/StellaProof';
@@ -18,11 +18,11 @@ export default function Home() {
       <Navbar />
       <Hero />
       <TransformationRoom />
+      <WhyJoin />
       <Curriculum />
-      <Speakers />
       <Outcomes />
+      <StellaStory />
       <Testimonials />
-      <Sponsors />
       <Pricing />
       <Host />
       <StellaProof />

@@ -2,103 +2,83 @@
 
 import * as React from 'react';
 import { motion } from 'motion/react';
-import { Check } from 'lucide-react';
+import { Calendar, Check, Clock, MapPin, Timer } from 'lucide-react';
+import { OFFER_DEADLINE, pad, useCountdown } from '@/lib/offer';
 
-const PRICING_TIERS = [
-  {
-    name: 'Standard Access',
-    price: '10K/$10',
-    tagline: '“Get Visible”',
-    description: 'Perfect for you to gain clarity trying to stop being invisible.',
-    features: [
-      'Day 1 Speaker: US Founder & LinkedIn Top Creator',
-      'Day 2 Speaker: LinkedIn Top Creator (120k + Linkedin Community)',
-      'Full Access 3-Day virtual masterclass',
-      'Access to Recordings & materials for Day 1-3',
-      'Free LinkedIn Profile & Content Optimization guide',
-      'Free Content Audit for First 20 people',
-    ],
-    transformations: [
-      'Position your personal brand professionally',
-      'Build a LinkedIn profile that attracts attention',
-      'Understand what to post and why',
-      'Gain clarity on your niche and audience'
-    ],
-    catchPhrase: '“If people can’t understand your value in 5 seconds, they’ll ignore you.”',
-    buttonText: 'Get Standard Access',
-    popular: false,
-    color: 'bg-white',
-    textColor: 'text-brand-primary'
-  },
-  {
-    name: 'VIP Access',
-    price: '₦30,000',
-    tagline: '“Consistent 7-9 Figures”',
-    badge: 'Recommended',
-    description: 'Perfect for founders, remote workers & creators, ready to increase income.',
-    features: [
-      'Day 3 Speaker: Linkedin Employee',
-      'Day 2 Speaker: Founder of Ester bare',
-      'Access to Recordings and Materials for Day 1-3',
-      'Free Personal brand growth roadmap',
-      'Free content monitization strategy guide',
-      'Private networking, 1-1 access with all speakers',
-      'We spotlight your skill/business to community members across 15+ countries'
-    ],
-    transformations: [
-      'Attract higher-paying opportunities',
-      'Position yourself as an authority',
-      'Increase profile views and inbound leads',
-      'Turn content into conversations and clients'
-    ],
-    catchPhrase: '“You don’t need more skills. You need better positioning.”',
-    buttonText: 'Get Premium Access',
-    popular: true,
-    color: 'bg-brand-primary',
-    textColor: 'text-white'
-  },
-  // {
-  //   name: 'VIP Access',
-  //   price: '₦50,000',
-  //   tagline: '“Become the Go-To Authority”',
-  //   badge: 'Limited to 30 people',
-  //   description: 'Perfect for founders, creators, and professionals ready to dominate their niche and attract premium opportunities globally.',
-  //   features: [
-  //     'EVERYTHING in Premium PLUS:',
-  //     'Day 5 Speaker: LinkedIn Employee',
-  //     'Full access to Day 1-5 virtual sessions',
-  //     'Recordings & materials of Day 1-5',
-  //     'Free Content monetization strategy guide',
-  //     'Private VIP mastermind group',
-  //     'Priority networking 1-1 access with all speakers',
-  //     'Pitch your skills/business to 100+ members'
-  //   ],
-  //   transformations: [
-  //     'Build a consistent client acquisition funnel',
-  //     'Attract high-ticket clients organically',
-  //     'Understand how to close sales on LinkedIn',
-  //     'Create a personal brand that generates opportunities'
-  //   ],
-  //   catchPhrase: '“The highest-paid people online are not always the most talented, they are the best positioned.”',
-  //   buttonText: 'Get VIP Access',
-  //   popular: false,
-  //   color: 'bg-brand-dark',
-  //   textColor: 'text-white'
-  // }
-];
+/** Single ticket, taken from the Selar listing + flyer (1-day Personal Brand Mentorship). */
+const TICKET = {
+  name: 'VIP Access',
+  price: '₦5,000',
+  usd: '$5',
+  oldPrice: '₦30,000',
+  event: [
+    { icon: Calendar, text: '21 Dec 2026 · 1-day virtual training' },
+    { icon: Clock, text: '17:00 – 21:00 (Africa/Lagos)' },
+    { icon: MapPin, text: 'Online' },
+  ],
+  /** Both parts come with the one VIP ticket. Copy supplied by Estelle. */
+  parts: [
+    {
+      tagline: '“Get Visible”',
+      description: 'Perfect for you to gain clarity, if you’re trying to stop being invisible.',
+      includes: [
+        'Full-day virtual mentorship access',
+        'Access to recordings & materials',
+        'LinkedIn profile & content optimization guide',
+      ],
+      promise: [
+        'Learn how to position your personal brand professionally',
+        'Build a LinkedIn profile that attracts attention',
+        'Understand what to post and why',
+        'Gain clarity on your niche and audience',
+      ],
+      quote: '“If people can’t understand your value in 5 seconds, they’ll ignore you.”',
+    },
+    {
+      tagline: '“Attract Opportunities”',
+      description: 'Perfect for freelancers, creators and founders ready to start attracting clients, recruiters and partnerships.',
+      includes: [
+        'Client acquisition & attraction DM scripts',
+        'Free personal brand growth roadmap',
+        'Access to Q&A with the host',
+      ],
+      promise: [
+        'Learn how to attract higher-paying opportunities',
+        'Position yourself as an authority instead of just another freelancer or founder',
+        'Increase profile views and inbound leads',
+        'Learn how to turn content into conversations and clients',
+      ],
+      quote: '“You don’t need more skills. You need better positioning.”',
+    },
+  ],
+  buttonText: 'Get In Now',
+};
 
-const PAYMENT_URL = 'https://nestuge.com/personalbrandmasterclass';
+const PAYMENT_URL = 'https://selar.com/Personalbrandmentorship';
+
+function OfferTimer() {
+  const left = useCountdown(OFFER_DEADLINE);
+  if (left && left.total === 0) return null;
+  const hours = left ? left.days * 24 + left.hours : null;
+  return (
+    <div className="mx-auto mb-8 flex w-fit flex-col items-center gap-1 rounded-2xl bg-black/25 px-6 py-3 text-center ring-1 ring-inset ring-white/15">
+      <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-yellow-300">
+        <Timer size={14} /> ₦5,000 price ends in
+      </span>
+      <span className="text-3xl font-extrabold tabular-nums tracking-tight">
+        {left ? `${pad(hours!)}:${pad(left.minutes)}:${pad(left.seconds)}` : '--:--:--'}
+      </span>
+      <span className="text-xs text-white/70">Then it goes back to ₦30,000</span>
+    </div>
+  );
+}
 
 export default function Pricing() {
-  const handlePayment = () => {
-    window.location.href = PAYMENT_URL;
-  };
-
   return (
     <section id="pricing" className="py-24 bg-brand-light">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -106,92 +86,90 @@ export default function Pricing() {
           >
             Choose Your Access Level
           </motion.h2>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="text-lg text-brand-primary/70"
           >
-            Invest in yourself and unlock the blueprint to global visibility.
+            Invest in your Personal Brand ($5/₦5k)
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch max-w-6xl mx-auto">
-          {PRICING_TIERS.map((tier, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`relative flex flex-col rounded-3xl p-8 shadow-sm transition-transform hover:-translate-y-2 border ${
-                tier.popular ? 'border-brand-accent shadow-2xl scale-100 lg:scale-105 z-10' : 'border-gray-200'
-              } ${tier.color} ${tier.textColor}`}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="relative mx-auto flex max-w-5xl flex-col rounded-3xl border border-brand-accent bg-brand-primary p-8 text-white shadow-2xl sm:p-10"
+        >
+          <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-primary">
+            Entry fee {TICKET.price}/{TICKET.usd}
+          </div>
+
+          <div className="mb-8 text-center">
+            <h3 className="text-xl font-bold mb-2">{TICKET.name}</h3>
+            <div className="flex flex-wrap items-baseline justify-center gap-3">
+              <span className="text-5xl font-extrabold">{TICKET.price}</span>
+              <span className="text-lg font-semibold text-white/60 line-through">{TICKET.oldPrice}</span>
+              <span className="text-sm font-semibold text-white/80">or {TICKET.usd}</span>
+            </div>
+          </div>
+
+          <OfferTimer />
+
+          <ul className="mx-auto mb-10 flex flex-wrap justify-center gap-x-6 gap-y-3 rounded-2xl bg-white/10 px-5 py-4 text-sm">
+            {TICKET.event.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-2">
+                <Icon size={18} className="shrink-0" />
+                {text}
+              </li>
+            ))}
+          </ul>
+
+          <div className="grid gap-8 md:grid-cols-2 md:gap-0 md:divide-x md:divide-white/15">
+            {TICKET.parts.map((part, i) => (
+              <div key={part.tagline} className={`flex flex-col ${i === 0 ? 'md:pr-8' : 'border-t border-white/15 pt-8 md:border-t-0 md:pl-8 md:pt-0'}`}>
+                <div className="text-2xl font-bold">{part.tagline}</div>
+                <p className="mt-2 text-sm leading-relaxed text-white/80">{part.description}</p>
+
+                <h4 className="mt-6 mb-3 text-sm font-bold uppercase tracking-wide opacity-90">Includes:</h4>
+                <ul className="space-y-3">
+                  {part.includes.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm">
+                      <Check size={18} className="mt-0.5 shrink-0 text-white" />
+                      <span className="opacity-90">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <h4 className="mt-6 mb-3 text-sm font-bold uppercase tracking-wide opacity-90">Transformation promise:</h4>
+                <ul className="space-y-3">
+                  {part.promise.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
+                      <span className="opacity-90">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="mt-6 text-sm font-medium italic text-white/90 md:mt-auto md:pt-6">{part.quote}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 pt-8 border-t border-white/15">
+                        <a
+              href={PAYMENT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-full py-4 px-6 rounded-md font-bold text-center uppercase tracking-wide transition-all bg-white text-brand-primary hover:bg-brand-light"
             >
-              {tier.badge && (
-                <div className={`absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider ${
-                  tier.popular ? 'bg-brand-accent text-brand-primary' : 'bg-gray-100 text-brand-primary'
-                }`}>
-                  {tier.badge}
-                </div>
-              )}
-              
-              <div className="mb-8">
-                <h3 className="text-xl font-bold mb-2">{tier.name}</h3>
-                <div className="text-3xl font-extrabold mb-1">{tier.price}</div>
-                <div className={`text-sm font-semibold mb-4 ${tier.popular ? 'text-brand-accent' : 'text-brand-accent'}`}>
-                  {tier.tagline}
-                </div>
-                <p className={`text-sm ${tier.popular ? 'text-white/80' : 'text-gray-400'}`}>
-                  {tier.description}
-                </p>
-              </div>
-
-              <div className="space-y-6 flex-grow">
-                <div>
-                  <h4 className="font-bold text-sm uppercase tracking-wide mb-3 opacity-90">What&apos;s Included:</h4>
-                  <ul className="space-y-3">
-                    {tier.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm">
-                        <Check size={18} className={`mt-0.5 shrink-0 ${tier.popular ? 'text-brand-accent' : 'text-brand-accent'}`} />
-                        <span className="opacity-90">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-bold text-sm uppercase tracking-wide mb-3 opacity-90">Transformation:</h4>
-                  <ul className="space-y-3">
-                    {tier.transformations.map((trans, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm">
-                        <span className={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${tier.popular ? 'bg-brand-accent' : 'bg-brand-primary'}`} />
-                        <span className="opacity-90">{trans}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-8 border-t border-current/10">
-                <p className="text-sm italic mb-6 opacity-90 text-center font-medium">
-                  {tier.catchPhrase}
-                </p>
-                <button
-                  onClick={handlePayment}
-                  className={`w-full py-4 px-6 rounded-md font-bold text-center transition-all ${
-                    tier.popular
-                      ? 'bg-brand-accent text-brand-primary hover:bg-white'
-                      : 'bg-brand-primary text-white hover:bg-brand-primary/90'
-                  }`}
-                >
-                  {tier.buttonText}
-                </button>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+              {TICKET.buttonText}
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

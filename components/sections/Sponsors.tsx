@@ -45,7 +45,7 @@ export default function Sponsors() {
             <span className="underline decoration-brand-accent decoration-4 underline-offset-4">
               transformational
             </span>{' '}
-            masterclass
+            mentorship
           </motion.h2>
         </div>
 

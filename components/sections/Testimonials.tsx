@@ -12,8 +12,6 @@ import ImageCarousel, { CarouselImage } from '@/components/ui/image-carousel';
  * carousel adapts to the count automatically.
  */
 const TESTIMONIALS: CarouselImage[] = [
-  { src: '/testimonials/test1.jpeg', alt: 'Attendee testimonial 1' },
-  { src: '/testimonials/test11.jpeg', alt: 'Attendee testimonial 2' },
   { src: '/testimonials/test9.jpeg', alt: 'Attendee testimonial 3' },
   { src: '/testimonials/test6.jpeg', alt: 'Attendee testimonial 4' },
   { src: '/testimonials/test5.jpeg', alt: 'Attendee testimonial 5' },

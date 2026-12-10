@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import Image from 'next/image';
 import { motion } from 'motion/react';
 import { Sparkles, Users, Globe, Laptop } from 'lucide-react';
 
@@ -10,6 +11,12 @@ const AUDIENCE = [
   { icon: Laptop, label: 'Remote Workers' },
   { icon: Globe, label: '10+ Countries' },
 ];
+
+/**
+ * Photo of Stella's relocation job offer. Put the file in /public and set the path here, e.g. '/relocation-offer.jpg'.
+ * Nothing is shown until it is set.
+ */
+const OFFER_IMAGE: string | null = null;
 
 export default function TransformationRoom() {
   return (
@@ -29,6 +36,35 @@ export default function TransformationRoom() {
       />
 
       <div className="container relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        {/* Stella's story */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto mb-16 max-w-2xl md:mb-20"
+        >
+          <p className="text-2xl font-bold leading-snug tracking-tight md:text-4xl">
+            After receiving over <span className="text-yellow-300">50 job rejections</span>, I got an{' '}
+            <span className="text-yellow-300">international relocation job offer</span> that I didn&apos;t apply for.
+          </p>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/70 md:text-xl">
+            The shift happened when I started building my personal brand, not earning more certificates.
+          </p>
+          {OFFER_IMAGE && (
+            <div className="mx-auto mt-10 max-w-md overflow-hidden rounded-2xl border border-white/15 shadow-2xl shadow-black/60">
+              <Image
+                src={OFFER_IMAGE}
+                alt="Stella's international relocation job offer"
+                width={900}
+                height={1200}
+                className="h-auto w-full"
+              />
+            </div>
+          )}
+          <p className="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-white/50">Stella Nwosu, Founder of Estelle Learning</p>
+        </motion.div>
+
         {/* Kicker */}
         <motion.span
           initial={{ opacity: 0, y: 16 }}
@@ -53,8 +89,19 @@ export default function TransformationRoom() {
           <span className="relative whitespace-nowrap text-white/45 line-through decoration-brand-accent/70 decoration-2">
             &lsquo;Come&nbsp;and&nbsp;Learn&rsquo;
           </span>{' '}
-          Masterclass
+          Mentorship Program
         </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.08 }}
+          className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl"
+        >
+          It&apos;s a <span className="font-semibold text-white">1-day intensive personal brand mentorship</span>, where I&apos;ll be
+          holding your hand and showing you the secrets to attracting high-paying clients and gaining global career visibility.
+        </motion.p>
 
         {/* Body */}
         <motion.p
@@ -62,7 +109,7 @@ export default function TransformationRoom() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.12 }}
-          className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/70 md:text-xl"
+          className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/70 md:text-xl"
         >
           You already have the Skill. It&apos;s time to land a{' '}
           <span className="font-semibold text-yellow-300">7&ndash;9 figure client</span> by

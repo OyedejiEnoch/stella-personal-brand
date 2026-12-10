@@ -129,10 +129,10 @@ export default function Outcomes() {
                 className="relative overflow-hidden rounded-2xl border border-white/15 shadow-2xl shadow-black/60 ring-1 ring-white/10 will-change-transform"
               >
                 <Image
-                  src="/estelleFlier.jpeg"
-                  alt="Personal Brand Masterclass — 3-day virtual training flier"
-                  width={464}
-                  height={580}
+                  src="/estelle-mentorship-flier.jpg"
+                  alt="Personal Brand Mentorship — 1-day virtual training flier, entry fee ₦5k/$5, 21 December 2026"
+                  width={906}
+                  height={1280}
                   priority
                   className="h-auto w-[17rem] sm:w-[21rem] lg:w-[25rem]"
                 />
@@ -141,7 +141,7 @@ export default function Outcomes() {
 
             {/* Text */}
             <div className="max-w-md text-center lg:text-left">
-              <div className="text-brand-accent font-bold text-xs tracking-[0.2em] uppercase mb-4">
+              <div className="text-white font-bold text-xs tracking-[0.2em] uppercase mb-4">
                 What Changes For You
               </div>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.05] mb-6">

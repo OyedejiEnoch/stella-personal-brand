@@ -7,7 +7,6 @@ import { motion, AnimatePresence } from 'motion/react';
 
 const NAV_LINKS = [
   { name: 'Curriculum', href: '#curriculum' },
-  { name: 'Speakers', href: '#speakers' },
   { name: 'Pricing', href: '#pricing' },
 ];
 
@@ -65,7 +64,7 @@ export default function Navbar() {
               href="#pricing"
               className="inline-flex items-center justify-center rounded-sm bg-brand-primary px-6 py-2.5 text-sm font-medium text-white transition-all hover:bg-brand-primary/90 hover:scale-105"
             >
-              Join Masterclass
+              Join Mentorship
             </Link>
           </div>
 
@@ -109,7 +108,7 @@ export default function Navbar() {
                   className="block w-full text-center rounded-sm bg-brand-primary px-6 py-3 text-base font-medium text-white transition-colors hover:bg-brand-primary/90"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Join Masterclass
+                  Join Mentorship
                 </Link>
               </div>
             </div>

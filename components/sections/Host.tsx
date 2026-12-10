@@ -34,7 +34,7 @@ export default function Host() {
               <div className="relative z-10 flex justify-end items-start w-full">
                 <div className="text-right text-white">
                   <div className="text-xs text-white/70 uppercase tracking-widest font-semibold mb-1">
-                    Masterclass Host
+                    Mentorship Host
                   </div>
                 </div>
               </div>
@@ -107,7 +107,7 @@ export default function Host() {
               </p>
 
               <p>
-                By joining this masterclass, you are learning directly from a practitioner who is actively shaping the digital footprints of professionals, founders, and creators, turning their ideas into global opportunities.
+                By joining this mentorship, you are learning directly from a practitioner who is actively shaping the digital footprints of professionals, founders, and creators, turning their ideas into global opportunities.
               </p>
             </div>
             

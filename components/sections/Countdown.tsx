@@ -3,108 +3,87 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { EVENT_START, OFFER_DEADLINE, pad, useCountdown, type TimeLeft } from '@/lib/offer';
 
-// Masterclass begins June 30, 2026 at 9:00 AM WAT (UTC+1)
-const TARGET_DATE = new Date('2026-06-30T09:00:00+01:00').getTime();
-
-type TimeLeft = {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-};
-
-function getTimeLeft(): TimeLeft {
-  const diff = Math.max(0, TARGET_DATE - Date.now());
-  return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((diff / (1000 * 60)) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-  };
-}
-
-const UNITS: { key: keyof TimeLeft; label: string }[] = [
+type Unit = { key: Exclude<keyof TimeLeft, 'total'>; label: string };
+const WITH_DAYS: Unit[] = [
   { key: 'days', label: 'Days' },
   { key: 'hours', label: 'Hrs' },
   { key: 'minutes', label: 'Min' },
   { key: 'seconds', label: 'Sec' },
 ];
+const NO_DAYS = WITH_DAYS.slice(1);
 
 export default function Countdown() {
-  const [mounted, setMounted] = React.useState(false);
-  const [timeLeft, setTimeLeft] = React.useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const offer = useCountdown(OFFER_DEADLINE);
+  const event = useCountdown(EVENT_START);
 
-  React.useEffect(() => {
-    setMounted(true);
-    setTimeLeft(getTimeLeft());
-    const interval = setInterval(() => setTimeLeft(getTimeLeft()), 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const isLive =
-    mounted &&
-    timeLeft.days === 0 &&
-    timeLeft.hours === 0 &&
-    timeLeft.minutes === 0 &&
-    timeLeft.seconds === 0;
-
-  const pad = (n: number) => n.toString().padStart(2, '0');
+  const offerOn = offer === null || offer.total > 0;
+  const left = offerOn ? offer : event;
+  const isLive = !offerOn && event !== null && event.total === 0;
+  // The offer timer always counts in hours (e.g. 23:59:10); the event timer shows days.
+  const units = !offerOn && left && left.days > 0 ? WITH_DAYS : NO_DAYS;
+  const value = (key: Unit['key']) =>
+    !left ? '--' : key === 'hours' && offerOn ? pad(left.days * 24 + left.hours) : pad(left[key]);
 
   return (
-    <div className="w-full bg-brand-dark text-white">
-      {/* subtle top hairline for separation from the light hero above */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-brand-accent/40 to-transparent" />
+    <div className={`w-full text-white ${offerOn ? 'bg-black' : 'bg-brand-dark'}`}>
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-white/40 to-transparent" />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-4 py-4 sm:flex-row sm:justify-between sm:gap-6">
-          {/* Left — status badge + message */}
+          {/* Left: status + message */}
           <div className="flex items-center gap-3 text-center sm:text-left">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-accent/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-brand-accent ring-1 ring-inset ring-brand-accent/30">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] ring-1 ring-inset ${
+                offerOn ? 'bg-red-500 text-white ring-red-400' : 'bg-white/15 text-white ring-white/30'
+              }`}
+            >
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-accent opacity-75 motion-reduce:hidden" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-accent" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75 motion-reduce:hidden" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
               </span>
-              {isLive ? 'Live Now' : 'Starts Soon'}
+              {offerOn ? 'Ending soon' : isLive ? 'Live now' : 'Starts soon'}
             </span>
             <p className="text-sm font-semibold text-white/90">
-              {isLive ? 'The Masterclass is live' : 'Masterclass begins in'}
+              {offerOn ? (
+                <>
+                  <span className="text-yellow-300">₦5,000</span> price ends in
+                </>
+              ) : isLive ? (
+                'The Mentorship is live'
+              ) : (
+                'Mentorship begins in'
+              )}
             </p>
           </div>
 
-          {/* Center — countdown */}
+          {/* Center: timer */}
           {!isLive && (
-            <div className="flex items-center gap-2 sm:gap-3">
-              {UNITS.map((unit, i) => (
+            <div className="flex items-center gap-2 sm:gap-3" role="timer" aria-live="off">
+              {units.map((unit, i) => (
                 <React.Fragment key={unit.key}>
                   <div className="flex flex-col items-center">
-                    <div className="flex h-11 min-w-[2.75rem] items-center justify-center rounded-lg border border-white/10 bg-white/5 px-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-sm">
+                    <div className="flex h-11 min-w-[2.75rem] items-center justify-center rounded-lg border border-white/10 bg-white/5 px-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
                       <span className="text-xl font-extrabold tabular-nums tracking-tight text-white sm:text-2xl">
-                        {mounted ? pad(timeLeft[unit.key]) : '--'}
+                        {value(unit.key)}
                       </span>
                     </div>
-                    <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/40">
-                      {unit.label}
-                    </span>
+                    <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/40">{unit.label}</span>
                   </div>
-                  {i < UNITS.length - 1 && (
-                    <span className="-mt-4 text-lg font-bold text-brand-accent/50">:</span>
-                  )}
+                  {i < units.length - 1 && <span className="-mt-4 text-lg font-bold text-white/50">:</span>}
                 </React.Fragment>
               ))}
             </div>
           )}
 
-          {/* Right — CTA */}
+          {/* Right: CTA */}
           <Link
             href="#pricing"
-            className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-brand-accent transition-colors hover:text-white"
+            className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-80"
           >
-            Register Now
-            <ArrowRight
-              size={16}
-              className="transition-transform duration-200 group-hover:translate-x-1"
-            />
+            {offerOn ? 'Lock in ₦5k' : 'Register now'}
+            <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
       </div>

@@ -51,12 +51,12 @@ export default function Hero() {
           >
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-accent/20 text-brand-primary text-sm font-semibold mb-6">
               <Calendar size={16} />
-              <span>June 30th – Juily 2nd, 2026 • Virtual Intensive</span>
+              <span>Monday, December 21st, 2026 • 1-Day Virtual Training</span>
             </div>
             
             <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight text-brand-primary mb-6 leading-[1.1]">
               Personal Brand <br className="hidden md:block" />
-              <span className="text-brand-accent">Masterclass</span>
+              <span className="text-brand-accent">Mentorship</span>
             </h1>
             
             <p className="text-lg md:text-xl text-brand-primary/80 mb-8 leading-relaxed font-medium">

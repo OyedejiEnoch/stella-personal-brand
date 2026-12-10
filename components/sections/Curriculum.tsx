@@ -81,14 +81,14 @@ export default function Curriculum() {
               }`}
             >
               <div 
-                className={`text-5xl font-extrabold mb-4 opacity-20 tracking-tighter ${
-                  point.dark ? 'text-white' : 'text-brand-primary'
+                className={`text-5xl font-extrabold mb-4 tracking-tighter ${
+                  point.dark ? 'text-white opacity-60' : 'text-brand-primary opacity-20'
                 }`}
               >
                 {point.num}
               </div>
               
-              <div className="w-8 h-1 bg-brand-accent mb-6"></div>
+              <div className={`w-8 h-1 mb-6 ${point.dark ? 'bg-white' : 'bg-brand-accent'}`}></div>
               
               <h3 className="text-lg font-bold mb-4">
                 {point.title}

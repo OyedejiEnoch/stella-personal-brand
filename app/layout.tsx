@@ -10,7 +10,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Personal Brand Masterclass | Estelle',
+  title: 'Personal Brand Mentorship | Estelle',
   description: 'Positioning your Personal Brand & Business for Global Opportunities, Attract High Paying Clients & Global Visibility',
 };
 

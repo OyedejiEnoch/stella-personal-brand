@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { motion } from 'motion/react';
-import { Award, Users } from 'lucide-react';
+import { Award, BadgePercent } from 'lucide-react';
 
 export default function Bonuses() {
   return (
@@ -21,7 +21,7 @@ export default function Bonuses() {
             </div>
             <div>
               <h3 className="text-xl font-bold mb-1">Free Certificate of Completion</h3>
-              <p className="text-white/70 text-sm">Provided for all attendees successfully finishing the Masterclass.</p>
+              <p className="text-white/70 text-sm">Provided for all attendees successfully finishing the Mentorship.</p>
             </div>
           </motion.div>
 
@@ -32,12 +32,11 @@ export default function Bonuses() {
             className="flex items-center gap-6 p-4 md:pl-8 pt-8 md:pt-4"
           >
             <div className="w-16 h-16 rounded-full bg-brand-accent/20 flex items-center justify-center shrink-0">
-              <Users size={32} className="text-brand-accent" />
+              <BadgePercent size={32} className="text-brand-accent" />
             </div>
             <div>
-              <div className="inline-block px-2 py-0.5 bg-brand-accent text-brand-primary text-xs font-bold rounded uppercase tracking-wider mb-2">Fast Action Bonus</div>
-              <h3 className="text-xl font-bold mb-1">1-on-1 Private Consultation</h3>
-              <p className="text-white/70 text-sm">Exclusive for the first 20 VIP Members to register.</p>
+              <h3 className="text-xl font-bold mb-1">50% off Estelle Learning Courses</h3>
+              <p className="text-white/70 text-sm">For every attendee of the Personal Brand Mentorship.</p>
             </div>
           </motion.div>
 

@@ -2,15 +2,15 @@
 @import "tw-animate-css";
 
 @theme {
-  --color-brand-primary: #1E104E;
+  --color-brand-primary: #7851a9;
   --color-brand-accent: #9FA1FF;
-  --color-brand-dark: #0f0826;
+  --color-brand-dark: #7851a9;
   --color-brand-light: #f5f5fa;
 }
 
 :root {
   --background: #ffffff;
-  --foreground: #1E104E;
+  --foreground: #7851a9;
 }
 
 body {
