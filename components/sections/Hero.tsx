@@ -49,14 +49,14 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex flex-col items-start max-w-2xl"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-accent/20 text-brand-primary text-sm font-semibold mb-6">
-              <Calendar size={16} />
-              <span>Monday, December 21st, 2026 • 1-Day Virtual Training</span>
+            <div className="inline-flex max-w-full items-center gap-2 whitespace-nowrap px-3 py-1.5 rounded-full bg-brand-accent/20 text-brand-primary text-[11px] sm:text-sm font-semibold mb-6">
+              <Calendar size={16} className="shrink-0" />
+              <span>Mon, Dec 21st, 2026 • 1-Day Virtual Training</span>
             </div>
             
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight text-brand-primary mb-6 leading-[1.1]">
-              Personal Brand <br className="hidden md:block" />
-              <span className="text-brand-accent">Mentorship</span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-brand-primary mb-6 leading-[1.05]">
+              1 Day Personal Brand <br className="hidden md:block" />
+              <span className="text-[#341e4c]">Mentorship</span>
             </h1>
             
             <p className="text-lg md:text-xl text-brand-primary/80 mb-8 leading-relaxed font-medium">

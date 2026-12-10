@@ -17,11 +17,11 @@ export default function Home() {
     <main className="min-h-screen">
       <Navbar />
       <Hero />
+      <StellaStory />
       <TransformationRoom />
       <WhyJoin />
       <Curriculum />
       <Outcomes />
-      <StellaStory />
       <Testimonials />
       <Pricing />
       <Host />

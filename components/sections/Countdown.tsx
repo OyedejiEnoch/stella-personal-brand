@@ -82,7 +82,14 @@ export default function Countdown() {
             href="#pricing"
             className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-80"
           >
-            {offerOn ? 'Lock in ₦5k' : 'Register now'}
+            {offerOn ? (
+              <span className="flex flex-wrap items-baseline justify-center gap-x-1.5">
+                Lock in $5/₦5k before price goes up to
+                <span className="text-lg font-extrabold text-white/45 sm:text-xl">$30/₦30k</span>
+              </span>
+            ) : (
+              'Register now'
+            )}
             <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
