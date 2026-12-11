@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { motion } from 'motion/react';
 import { Calendar, Check, Clock, MapPin, Timer } from 'lucide-react';
-import { OFFER_DEADLINE, pad, useCountdown } from '@/lib/offer';
+import { nextLagosMidnight, pad, useCountdown } from '@/lib/offer';
 
 /** Single ticket, taken from the Selar listing + flyer (1-day Personal Brand Mentorship). */
 const TICKET = {
@@ -57,18 +57,18 @@ const TICKET = {
 const PAYMENT_URL = 'https://selar.com/Personalbrandmentorship';
 
 function OfferTimer() {
-  const left = useCountdown(OFFER_DEADLINE);
+  const left = useCountdown(nextLagosMidnight);
   if (left && left.total === 0) return null;
   const hours = left ? left.days * 24 + left.hours : null;
   return (
     <div className="mx-auto mb-8 flex w-fit flex-col items-center gap-1 rounded-2xl bg-black/25 px-6 py-3 text-center ring-1 ring-inset ring-white/15">
       <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-yellow-300">
-        <Timer size={14} /> ₦5,000 price ends in
+        <Timer size={14} /> Register today · today ends in
       </span>
       <span className="text-3xl font-extrabold tabular-nums tracking-tight">
         {left ? `${pad(hours!)}:${pad(left.minutes)}:${pad(left.seconds)}` : '--:--:--'}
       </span>
-      <span className="text-xs text-white/70">Then it goes back to ₦30,000</span>
+      <span className="text-xs text-white/70">Lock in your spot at ₦5,000 / $5</span>
     </div>
   );
 }

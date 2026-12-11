@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { EVENT_START, OFFER_DEADLINE, pad, useCountdown, type TimeLeft } from '@/lib/offer';
+import { EVENT_START, nextLagosMidnight, pad, useCountdown, type TimeLeft } from '@/lib/offer';
 
 type Unit = { key: Exclude<keyof TimeLeft, 'total'>; label: string };
 const WITH_DAYS: Unit[] = [
@@ -15,13 +15,14 @@ const WITH_DAYS: Unit[] = [
 const NO_DAYS = WITH_DAYS.slice(1);
 
 export default function Countdown() {
-  const offer = useCountdown(OFFER_DEADLINE);
+  const offer = useCountdown(nextLagosMidnight);
   const event = useCountdown(EVENT_START);
 
-  const offerOn = offer === null || offer.total > 0;
+  // Daily 24-hour "register today" clock until the mentorship starts; then the event state.
+  const offerOn = event === null || event.total > 0;
   const left = offerOn ? offer : event;
   const isLive = !offerOn && event !== null && event.total === 0;
-  // The offer timer always counts in hours (e.g. 23:59:10); the event timer shows days.
+  // The daily timer counts in hours (e.g. 23:59:10).
   const units = !offerOn && left && left.days > 0 ? WITH_DAYS : NO_DAYS;
   const value = (key: Unit['key']) =>
     !left ? '--' : key === 'hours' && offerOn ? pad(left.days * 24 + left.hours) : pad(left[key]);
@@ -43,12 +44,12 @@ export default function Countdown() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75 motion-reduce:hidden" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
               </span>
-              {offerOn ? 'Ending soon' : isLive ? 'Live now' : 'Starts soon'}
+              {offerOn ? 'Register today' : isLive ? 'Live now' : 'Starts soon'}
             </span>
             <p className="text-sm font-semibold text-white/90">
               {offerOn ? (
                 <>
-                  <span className="text-yellow-300">₦5,000</span> price ends in
+                  <span className="text-yellow-300">Today</span> ends in
                 </>
               ) : isLive ? (
                 'The Mentorship is live'
@@ -84,8 +85,8 @@ export default function Countdown() {
           >
             {offerOn ? (
               <span className="flex flex-wrap items-baseline justify-center gap-x-1.5">
-                Lock in $5/₦5k before price goes up to
-                <span className="text-lg font-extrabold text-white/45 sm:text-xl">$30/₦30k</span>
+                Lock in $5/₦5k
+                <span className="text-lg font-extrabold text-white/45 line-through sm:text-xl">$30/₦30k</span>
               </span>
             ) : (
               'Register now'

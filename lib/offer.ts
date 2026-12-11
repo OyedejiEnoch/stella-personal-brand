@@ -3,10 +3,14 @@
 import * as React from 'react';
 
 /**
- * The ₦5,000 price ends at this fixed moment for everyone (Fri 11 Dec 2026, 9:30 AM Lagos).
- * When it passes, change the price on Selar and update the pricing card.
+ * The daily clock counts down to the next midnight in Lagos (UTC+1, no daylight saving),
+ * so every visitor sees the same time left today. It runs until the mentorship starts.
  */
-export const OFFER_DEADLINE = new Date('2026-12-11T09:30:00+01:00').getTime();
+export function nextLagosMidnight(now = Date.now()): number {
+  const LAGOS = 60 * 60 * 1000; // UTC+1
+  const day = 24 * 60 * 60 * 1000;
+  return Math.floor((now + LAGOS) / day) * day + day - LAGOS;
+}
 
 /** Mentorship starts Monday 21 Dec 2026, 5:00 PM Lagos, on Google Meet. */
 export const EVENT_START = new Date('2026-12-21T17:00:00+01:00').getTime();
@@ -25,10 +29,10 @@ function timeLeft(target: number): TimeLeft {
 }
 
 /** Ticks once a second. Returns null until mounted, so server and client markup match. */
-export function useCountdown(target: number): TimeLeft | null {
+export function useCountdown(target: number | (() => number)): TimeLeft | null {
   const [left, setLeft] = React.useState<TimeLeft | null>(null);
   React.useEffect(() => {
-    const tick = () => setLeft(timeLeft(target));
+    const tick = () => setLeft(timeLeft(typeof target === 'function' ? target() : target));
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
