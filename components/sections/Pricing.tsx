@@ -61,9 +61,9 @@ function OfferTimer() {
   if (left && left.total === 0) return null;
   const hours = left ? left.days * 24 + left.hours : null;
   return (
-    <div className="mx-auto mb-8 flex w-fit flex-col items-center gap-1 rounded-2xl bg-black/25 px-6 py-3 text-center ring-1 ring-inset ring-white/15">
+    <div className="mx-auto mb-8 flex w-fit flex-col items-center gap-1 rounded-2xl bg-[#3b2160] px-6 py-3 text-center ring-1 ring-inset ring-white/15">
       <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-yellow-300">
-        <Timer size={14} /> Register today · today ends in
+        <Timer size={14} /> ₦5,000 · today ends in
       </span>
       <span className="text-3xl font-extrabold tabular-nums tracking-tight">
         {left ? `${pad(hours!)}:${pad(left.minutes)}:${pad(left.seconds)}` : '--:--:--'}

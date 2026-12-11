@@ -10,6 +10,7 @@ import Pricing from '@/components/sections/Pricing';
 import Host from '@/components/sections/Host';
 import StellaProof from '@/components/sections/StellaProof';
 import Bonuses from '@/components/sections/Bonuses';
+import EventCountdown from '@/components/sections/EventCountdown';
 import Footer from '@/components/sections/Footer';
 
 export default function Home() {
@@ -27,6 +28,7 @@ export default function Home() {
       <Host />
       <StellaProof />
       <Bonuses />
+      <EventCountdown />
       <Footer />
     </main>
   );

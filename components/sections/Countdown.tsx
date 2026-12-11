@@ -49,7 +49,7 @@ export default function Countdown() {
             <p className="text-sm font-semibold text-white/90">
               {offerOn ? (
                 <>
-                  <span className="text-yellow-300">Today</span> ends in
+                  <span className="text-yellow-300">₦5,000</span> · today ends in
                 </>
               ) : isLive ? (
                 'The Mentorship is live'
